@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Menu,
   X,
-  Youtube,
   Instagram,
   Facebook,
 } from "lucide-react";
@@ -96,19 +95,12 @@ export function Header() {
         <div className="max-w-[1440px] mx-auto px-4 md:px-8 flex items-center justify-between">
           <div className="flex items-center gap-6">
             <span className="opacity-80">
-              Улаанбаатар хотод хүргэлттэй цэцэг
+              Nandin Tea — Нандин бүхнийг бэлэглэе!
             </span>
           </div>
           <div className="hidden md:flex items-center gap-6">
             <a
-              href="#"
-              className="flex items-center gap-1.5 opacity-80 hover:opacity-100 hover:text-accent transition-all"
-            >
-              <Youtube className="size-3.5" />
-              YouTube
-            </a>
-            <a
-              href="https://www.instagram.com/eliteflower.mn/"
+              href="https://www.instagram.com/nandintea"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 opacity-80 hover:opacity-100 hover:text-accent transition-all"
@@ -117,7 +109,7 @@ export function Header() {
               Instagram
             </a>
             <a
-              href="https://www.facebook.com/EliteFlowerShop"
+              href="https://www.facebook.com/Nandin.Tea.0417"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 opacity-80 hover:opacity-100 hover:text-accent transition-all"
@@ -152,24 +144,14 @@ export function Header() {
               href="/"
               className="flex items-center group shrink-0"
             >
-              <div className="relative h-8 md:h-12 w-auto overflow-hidden group-hover:scale-105 transition-transform duration-300">
+              <div className="h-10 md:h-[52px] w-auto group-hover:scale-[1.02] transition-transform duration-300">
                 <Image
                   src="/logo.png"
-                  alt="Elite Flower"
-                  width={120}
-                  height={48}
-                  className="h-full w-auto object-contain"
-                />
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent skew-x-[-20deg]"
-                  initial={{ x: "-150%" }}
-                  animate={{ x: "150%" }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    repeatDelay: 3,
-                    ease: "easeInOut",
-                  }}
+                  alt="Nandin Tea"
+                  width={200}
+                  height={80}
+                  className="h-full w-auto max-h-full object-contain object-left"
+                  priority
                 />
               </div>
             </Link>
@@ -257,12 +239,14 @@ export function Header() {
 
             {/* Action icons */}
             <div className="flex items-center gap-2 md:gap-4">
-              <button
+              <a
+                href="tel:99160655"
                 className="p-2.5 hover:bg-[#F5F5F5] rounded-full transition-colors hidden md:block"
-                title="Phone"
+                title="Утас: 99160655"
+                aria-label="Утас: 99160655"
               >
                 <Phone className="size-5" />
-              </button>
+              </a>
               <button
                 onClick={() => router.push('/favorites')}
                 className="p-2.5 hover:bg-[#F5F5F5] rounded-full transition-colors relative group"
@@ -437,8 +421,9 @@ export function Header() {
               <div className="p-6 bg-secondary/30 space-y-4">
                 <div className="flex gap-4 justify-center">
                   <a
-                    href="#"
+                    href="tel:99160655"
                     className="p-3 bg-white rounded-full shadow-sm hover:text-accent"
+                    aria-label="Утас"
                   >
                     <Phone className="size-5" />
                   </a>

@@ -3,8 +3,13 @@ import { ClientLayout } from '@/app/components/ClientLayout';
 import '@/app/globals.css';
 
 export const metadata: Metadata = {
-  title: 'Elite Flower - Цэцгийн дэлгүүр',
-  description: 'Улаанбаатар хотод хүргэлттэй цэцэг, баглаа, бэлэг',
+  title: 'Nandin Tea - Цайны дэлгүүр',
+  description:
+    'Nandin Tea — Нандин бүхнийг бэлэглэе! Сонгодог болон онцгой цай, бэлгийн багц. Парк Од молл, 3 давхар.',
+  icons: {
+    icon: '/logo.png',
+    apple: '/logo.png',
+  },
 };
 
 export default function RootLayout({

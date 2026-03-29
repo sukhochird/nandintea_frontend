@@ -1,4 +1,4 @@
-import { Facebook, Instagram, MapPin, Phone, Youtube } from 'lucide-react';
+import { Facebook, Instagram, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -12,18 +12,18 @@ export function Footer() {
             <Link href="/" className="inline-block">
               <Image
                 src="/logo.png"
-                alt="Elite Flower"
+                alt="Nandin Tea"
                 width={140}
                 height={44}
-                className="h-11 w-auto object-contain brightness-0 invert opacity-95"
+                className="h-12 md:h-14 w-auto max-w-[200px] object-contain object-left drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
               />
             </Link>
             <p className="text-white/75 text-sm leading-relaxed max-w-sm">
-              Таны сэтгэлийн үгсийг цэцгээр илэрхийлнэ. Хамгийн тансаг, шинэлэг цэцгийн баглааг бид бэлтгэнэ.
+              Нандин бүхнийг бэлэглэе! Сонгодог болон онцгой цай, бэлгийн санаа — Nandin Tea.
             </p>
             <div className="flex gap-3 pt-1">
               <a
-                href="https://www.instagram.com/eliteflower.mn/"
+                href="https://www.instagram.com/nandintea"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 bg-white/10 rounded-full hover:bg-white hover:text-primary transition-colors"
@@ -32,20 +32,13 @@ export function Footer() {
                 <Instagram className="size-5" />
               </a>
               <a
-                href="https://www.facebook.com/EliteFlowerShop"
+                href="https://www.facebook.com/Nandin.Tea.0417"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 bg-white/10 rounded-full hover:bg-white hover:text-primary transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="size-5" />
-              </a>
-              <a
-                href="#"
-                className="p-2.5 bg-white/10 rounded-full hover:bg-white hover:text-primary transition-colors"
-                aria-label="YouTube"
-              >
-                <Youtube className="size-5" />
               </a>
             </div>
           </div>
@@ -56,24 +49,17 @@ export function Footer() {
             <ul className="space-y-5 text-sm text-white/80">
               <li className="flex gap-3">
                 <MapPin className="size-5 shrink-0 mt-0.5 text-accent" />
-                <div className="space-y-3">
-                  <p>
-                    <span className="font-medium text-white">Салбар 1:</span>
-                    <br />
-                    <span className="text-white/80">10-р хорооллын туслах зам дагуу Elite flower цэцэгсийн дэлгүүр</span>
-                  </p>
-                  <p>
-                    <span className="font-medium text-white">Салбар 2:</span>
-                    <br />
-                    <span className="text-white/80">Grand Plaza Office, 1-р давхар Elite Premium Flower Shop</span>
-                  </p>
-                </div>
+                <p>
+                  <span className="font-medium text-white">Дэлгүүр:</span>
+                  <br />
+                  <span className="text-white/80">Парк Од молл, 3 давхар</span>
+                </p>
               </li>
               <li className="flex gap-3">
                 <Phone className="size-5 shrink-0 mt-0.5 text-accent" />
                 <div className="flex flex-col gap-1">
-                  <a href="tel:90915955" className="hover:text-accent transition-colors">9091-5955</a>
-                  <a href="tel:90915595" className="hover:text-accent transition-colors">9091-5595</a>
+                  <a href="tel:99160655" className="hover:text-accent transition-colors">9916-0655</a>
+                  <a href="tel:99998175" className="hover:text-accent transition-colors">9999-8175</a>
                 </div>
               </li>
             </ul>
@@ -87,7 +73,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-6">
           <p className="text-sm text-white/60 order-2 sm:order-1">
-            © {new Date().getFullYear()} Elite Flower. Бүх эрх хуулиар хамгаалагдсан.
+            © {new Date().getFullYear()} Nandin Tea. Бүх эрх хуулиар хамгаалагдсан.
           </p>
           <div className="flex items-center gap-3 order-1 sm:order-2">
             <span className="text-xs text-white/50 uppercase tracking-wider">Төлбөр:</span>

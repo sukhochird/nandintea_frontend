@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import { Flower2, Timer, Sparkles, Calendar, Loader2 } from 'lucide-react';
+import { Leaf, Timer, Sparkles, Calendar, Loader2 } from 'lucide-react';
 import { getPreorderProducts } from '@/app/lib/api';
 
 interface Product {
@@ -18,7 +18,7 @@ interface Product {
   image: string;
 }
 
-const ACCENT = '#8B5CF6'; // Төрсөн өдрийн pre-order өнгө
+const ACCENT = '#3d6b4f'; // Nandin Tea онцлох өнгө
 
 export function March8PreOrder() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -82,14 +82,14 @@ export function March8PreOrder() {
   }
 
   return (
-    <section id="birthday-preorder" className="relative py-16 md:py-20 overflow-hidden bg-gradient-to-b from-[#F5F0FF] to-white">
+    <section id="featured-preorder" className="relative py-16 md:py-20 overflow-hidden bg-gradient-to-b from-emerald-50/80 to-white">
       {/* Background Decor */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute -top-20 -right-20 text-violet-100 opacity-50 rotate-12">
-          <Flower2 size={400} stroke="currentColor" />
+        <div className="absolute -top-20 -right-20 text-emerald-100 opacity-60 rotate-12">
+          <Leaf size={400} stroke="currentColor" />
         </div>
-        <div className="absolute top-40 -left-20 text-violet-100 opacity-40 -rotate-12">
-          <Flower2 size={300} stroke="currentColor" />
+        <div className="absolute top-40 -left-20 text-emerald-100 opacity-50 -rotate-12">
+          <Leaf size={300} stroke="currentColor" />
         </div>
       </div>
 
@@ -105,15 +105,15 @@ export function March8PreOrder() {
               style={{ backgroundColor: `${ACCENT}20`, color: ACCENT }}
             >
               <Sparkles className="size-3" />
-              <span>Limited Edition</span>
+              <span>Онцлох</span>
             </motion.div>
             
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-gray-900 leading-[1.1] mb-6">
-              Birthday <span className="italic" style={{ color: ACCENT }}>Collection</span>
+              Урьдчилсан <span className="italic" style={{ color: ACCENT }}>захиалга</span>
             </h2>
             
             <p className="text-gray-600 text-lg leading-relaxed max-w-lg">
-              Төрсөн өдрийн бэлэглэх цэцэг. Эрт захиалж хөнгөлөлтөөр аваарай.
+              Сонгодог болон онцгой цай, бэлгийн багц — эрт захиалж хөнгөлөлтөөр аваарай.
             </p>
           </div>
 
@@ -155,10 +155,10 @@ export function March8PreOrder() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.1 }}
               whileHover={{ y: -10 }}
-              className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-violet-50 cursor-pointer flex flex-col h-full hover:shadow-violet-100/50"
+              className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-emerald-100/80 cursor-pointer flex flex-col h-full hover:shadow-emerald-100/50"
             >
               {/* Image Container */}
-              <div className="relative aspect-[3/4] overflow-hidden bg-violet-50">
+              <div className="relative aspect-[3/4] overflow-hidden bg-emerald-50/50">
                 <img 
                   src={product.image} 
                   alt={product.name}
@@ -173,18 +173,18 @@ export function March8PreOrder() {
                   <div className="flex flex-col gap-2">
                     <span className="bg-white/95 backdrop-blur px-3 py-1 rounded-md text-xs font-bold shadow-sm flex items-center gap-1.5" style={{ color: ACCENT }}>
                       <Calendar className="size-3" />
-                      Төрсөн өдөр
+                      Урьдчилсан
                     </span>
                   </div>
                   <div className="p-2 rounded-full shadow-lg text-white" style={{ backgroundColor: ACCENT }}>
-                    <Flower2 className="size-4" />
+                    <Leaf className="size-4" />
                   </div>
                 </div>
               </div>
 
               {/* Content */}
               <div className="p-5 flex flex-col flex-1">
-                <h3 className="font-serif text-lg text-gray-900 leading-tight mb-2 transition-colors group-hover:text-violet-600">
+                <h3 className="font-serif text-lg text-gray-900 leading-tight mb-2 transition-colors group-hover:text-emerald-800">
                   {product.name}
                 </h3>
 

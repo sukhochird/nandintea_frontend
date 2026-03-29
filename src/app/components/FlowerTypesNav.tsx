@@ -36,9 +36,16 @@ export function FlowerTypesNav({ activeType: controlledActive, onActiveTypeChang
     const fetchData = async () => {
       try {
         const categories = await getCategories();
-        const flowersCategory = categories.find(c => c.slug === 'flowers' || c.name.toLowerCase().includes('цэцэг'));
-        if (flowersCategory?.subcategories?.length) {
-          setFlowerTypes(flowersCategory.subcategories as Category[]);
+        const parent =
+          categories.find(
+            (c) =>
+              c.slug === 'tea' ||
+              c.name.toLowerCase().includes('цай') ||
+              c.slug === 'flowers' ||
+              c.name.toLowerCase().includes('цэцэг')
+          ) ?? categories.find((c) => (c.subcategories?.length ?? 0) > 0);
+        if (parent?.subcategories?.length) {
+          setFlowerTypes(parent.subcategories as Category[]);
         }
       } catch (error) {
         console.error('Failed to fetch categories', error);

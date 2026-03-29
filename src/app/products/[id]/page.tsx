@@ -26,10 +26,8 @@ interface Product {
   availability: string;
   supplier: string;
   details: {
-    type?: string;
     count?: string;
     packaging?: string;
-    height?: string;
   };
 }
 
@@ -213,15 +211,8 @@ export default function ProductDetailPage() {
                         </div>
                         <div>
                             <h4 className="font-medium mb-2">Хаяг</h4>
-                            <div className="space-y-3">
-                                <div>
-                                    <span className="text-sm font-semibold text-gray-900 block mb-1">Салбар 1:</span>
-                                    <p className="text-gray-600 text-sm">10-р хорооллын туслах зам дагуу Elite flower цэцэгсийн дэлгүүр</p>
-                                </div>
-                                <div>
-                                    <span className="text-sm font-semibold text-gray-900 block mb-1">Салбар 2:</span>
-                                    <p className="text-gray-600 text-sm">🏢Grand Plaza Office, 1-р давхар Elite Premium Flower Shop</p>
-                                </div>
+                            <div>
+                              <p className="text-gray-600 text-sm">Парк Од молл, 3 давхар — Nandin Tea цайны дэлгүүр</p>
                             </div>
                         </div>
                     </div>
@@ -243,8 +234,8 @@ export default function ProductDetailPage() {
                         <div>
                             <h4 className="font-medium mb-1">Холбоо барих</h4>
                             <div className="flex flex-col gap-1">
-                                <a href="tel:90915955" className="text-gray-600 text-sm hover:text-accent transition-colors">9091-5955</a>
-                                <a href="tel:90915595" className="text-gray-600 text-sm hover:text-accent transition-colors">9091-5595</a>
+                                <a href="tel:99160655" className="text-gray-600 text-sm hover:text-accent transition-colors">9916-0655</a>
+                                <a href="tel:99998175" className="text-gray-600 text-sm hover:text-accent transition-colors">9999-8175</a>
                             </div>
                         </div>
                     </div>
@@ -302,7 +293,7 @@ export default function ProductDetailPage() {
                     Буцаалтын нөхцөл
                   </h4>
                   <p>
-                    Цэцэг, амьд ургамлын шинж чанараас шалтгаалан буцаалт хийх боломжгүй. Захиалгаа өгөхөөс өмнө бүтээгдэхүүн, хэмжээ, өнгө зэргийг сайтар сонгоно уу. Асуудал гарвал дэлгүүртэй шууд холбогдоно уу.
+                    Нээсэн савлагаатай бүтээгдэхүүнийг эрүүл ахуйн шалтгаанаар буцаах боломжгүй. Захиалгаа өгөхөөс өмнө нэр, хэмжээг сайтар шалгана уу. Асуудал гарвал дэлгүүртэй шууд холбогдоно уу.
                   </p>
                 </section>
               </div>
@@ -325,7 +316,7 @@ export default function ProductDetailPage() {
           <nav className="text-sm text-gray-500 hidden md:block">
             <Link href="/" className="hover:text-black">Нүүр</Link>
             <span className="mx-2">/</span>
-            <Link href="/products" className="hover:text-black">Баглаа</Link>
+            <Link href="/products" className="hover:text-black">Бүтээгдэхүүн</Link>
             <span className="mx-2">/</span>
             <span className="text-black font-medium truncate">{product.name}</span>
           </nav>
@@ -579,22 +570,22 @@ export default function ProductDetailPage() {
                     <span className="text-gray-500">Ангилал:</span>
                     <span className="font-medium text-gray-900">{product.category || '—'}</span>
                   </div>
-                  <div className="grid grid-cols-[120px_1fr] gap-2">
-                    <span className="text-gray-500">Цэцгийн төрөл:</span>
-                    <span className="font-medium text-gray-900">{product.details?.type || '—'}</span>
-                  </div>
-                  <div className="grid grid-cols-[120px_1fr] gap-2">
-                    <span className="text-gray-500">Тоо ширхэг:</span>
-                    <span className="font-medium text-gray-900">{product.details?.count || '—'}</span>
-                  </div>
-                  <div className="grid grid-cols-[120px_1fr] gap-2">
-                    <span className="text-gray-500">Баглаа боодол:</span>
-                    <span className="font-medium text-gray-900">{product.details?.packaging || '—'}</span>
-                  </div>
-                  <div className="grid grid-cols-[120px_1fr] gap-2">
-                    <span className="text-gray-500">Өндөр:</span>
-                    <span className="font-medium text-gray-900">{product.details?.height || '—'}</span>
-                  </div>
+                  {(product.details?.count || product.details?.packaging) && (
+                    <>
+                      {product.details?.count && (
+                        <div className="grid grid-cols-[120px_1fr] gap-2">
+                          <span className="text-gray-500">Хэмжээ:</span>
+                          <span className="font-medium text-gray-900">{product.details.count}</span>
+                        </div>
+                      )}
+                      {product.details?.packaging && (
+                        <div className="grid grid-cols-[120px_1fr] gap-2">
+                          <span className="text-gray-500">Савлагаа:</span>
+                          <span className="font-medium text-gray-900">{product.details.packaging}</span>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
 
                 {/* Safe Checkout */}
@@ -628,7 +619,7 @@ export default function ProductDetailPage() {
               >
                 {tab === 'description' && 'Дэлгэрэнгүй'}
                 {tab === 'delivery' && 'Хүргэлтийн нөхцөл'}
-                {tab === 'care' && 'Арчилгаа'}
+                {tab === 'care' && 'Хадгалалт'}
               </button>
             ))}
           </div>
@@ -640,12 +631,10 @@ export default function ProductDetailPage() {
                   className="mb-4 [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_h2]:font-semibold [&_h2]:mt-4 [&_h3]:font-medium [&_h3]:mt-3 [&_a]:text-accent [&_a]:underline [&_strong]:font-semibold"
                   dangerouslySetInnerHTML={{ __html: product.description || '' }}
                 />
-                {(product.details?.type || product.details?.count || product.details?.packaging || product.details?.height) && (
+                {(product.details?.count || product.details?.packaging) && (
                   <ul className="list-disc pl-5 space-y-2 mt-4">
-                    {product.details?.type && <li>Цэцгийн төрөл: {product.details.type}</li>}
-                    {product.details?.count && <li>Тоо ширхэг: {product.details.count}</li>}
-                    {product.details?.packaging && <li>Баглаа боодол: {product.details.packaging}</li>}
-                    {product.details?.height && <li>Өндөр: {product.details.height}</li>}
+                    {product.details?.count && <li>Хэмжээ: {product.details.count}</li>}
+                    {product.details?.packaging && <li>Савлагаа: {product.details.packaging}</li>}
                   </ul>
                 )}
               </motion.div>
@@ -666,13 +655,13 @@ export default function ProductDetailPage() {
             {activeTab === 'care' && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
                 <p className="mb-4">
-                  Цэцгээ удаан хадгалахын тулд дараах зөвлөгөөг дагаарай:
+                  Цайгаа амт, чанараа алдалгүй хадгалах зөвлөмж:
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
-                  <li>Өдөр бүр усыг нь сольж байх</li>
-                  <li>Ишийг ташуу зүсэх</li>
-                  <li>Нарны шууд тусгалаас хол байлгах</li>
-                  <li>Сэрүүн газар хадгалах</li>
+                  <li>Хуурай, сэрүүн, шууд наранд тусгахгүй газар хадгална</li>
+                  <li>Нээсний дараа агаар орж ирэхгүй саванд хааж хадгална</li>
+                  <li>Хүчтэй үнэртэй зүйлээс хол байлгана</li>
+                  <li>Сав дээрх заасан хугацааг дагаж ашиглана</li>
                 </ul>
               </motion.div>
             )}
