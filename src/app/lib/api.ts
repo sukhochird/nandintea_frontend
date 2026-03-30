@@ -1,11 +1,29 @@
 /**
  * Backend API client — nandintea_backend (Django) руу холбогдоно.
- * NEXT_PUBLIC_API_URL тохируулах: жишээ нь http://localhost:8000
+ * Production: сайт https дээр байвал API ч заавал https байх ёстой (mixed content блоклогдоно).
+ * NEXT_PUBLIC_API_URL жишээ: http://localhost:8000 | https://admin.nandintea.mn
  */
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+
+let _warnedInsecureApi = false;
+function warnIfMixedContentBlocked(): void {
+  if (typeof window === 'undefined' || _warnedInsecureApi) return;
+  if (window.location.protocol !== 'https:') return;
+  try {
+    if (new URL(API_BASE).protocol === 'http:') {
+      _warnedInsecureApi = true;
+      console.warn(
+        '[nandintea] NEXT_PUBLIC_API_URL нь http байна, харин сайт https дээр — хөтөч хүсэлтийг блоклоно. .env дээр https://admin.nandintea.mn (эсвэл SSL-тэй API host) заана уу.'
+      );
+    }
+  } catch {
+    /* ignore */
+  }
+}
 
 async function fetchApi<T>(path: string, params?: Record<string, string | boolean | number | undefined>): Promise<T> {
+  warnIfMixedContentBlocked();
   const url = new URL(path, API_BASE);
   if (params) {
     Object.entries(params).forEach(([k, v]) => {
@@ -18,6 +36,7 @@ async function fetchApi<T>(path: string, params?: Record<string, string | boolea
 }
 
 async function postApi<T>(path: string, body: object): Promise<T> {
+  warnIfMixedContentBlocked();
   const res = await fetch(new URL(path, API_BASE).toString(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
