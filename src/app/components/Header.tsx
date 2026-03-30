@@ -16,10 +16,16 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
+import { Cormorant_Garamond } from "next/font/google";
 import { useCart } from "@/app/context/CartContext";
 import { useFavorites } from "@/app/context/FavoritesContext";
-import Image from "next/image";
 import { getHeaderMenu, type ApiHeaderMenuItem } from '@/app/lib/api';
+
+const brandWordmark = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+});
 
 export function Header() {
   const router = useRouter();
@@ -139,21 +145,17 @@ export function Header() {
               <Menu className="size-6" />
             </button>
 
-            {/* Logo */}
+            {/* Wordmark — serif + gold foil */}
             <Link
               href="/"
-              className="flex items-center group shrink-0"
+              className={`flex items-center group shrink-0 outline-none rounded-sm ${brandWordmark.className}`}
             >
-              <div className="h-10 md:h-[52px] w-auto group-hover:scale-[1.02] transition-transform duration-300">
-                <Image
-                  src="/logo.png"
-                  alt="Nandin Tea"
-                  width={200}
-                  height={80}
-                  className="h-full w-auto max-h-full object-contain object-left"
-                  priority
-                />
-              </div>
+              <span
+                className="text-[1.6rem] md:text-[2.05rem] font-semibold md:font-bold tracking-[0.04em] leading-none whitespace-nowrap select-none transition-transform duration-300 group-hover:scale-[1.02] brand-wordmark-gold"
+                aria-label="Nandin Tea — Нүүр хуудас"
+              >
+                Nandin Tea
+              </span>
             </Link>
 
             {/* Navigation - Desktop */}
